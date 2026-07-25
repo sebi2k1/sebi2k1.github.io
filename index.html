@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sebastian Haas &mdash; haas.one</title>
+<meta name="description" content="Personal page of Sebastian Haas (sebi2k1), systems programmer. C/C++, embedded, drivers, and lately Rust.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22><rect width=%2216%22 height=%2216%22 fill=%22%230a0a0a%22/><text x=%228%22 y=%2212%22 font-size=%2212%22 fill=%22%23ffb000%22 text-anchor=%22middle%22 font-family=%22monospace%22>&gt;</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="crt">
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <main class="screen">
+    <pre class="boot" id="boot" aria-hidden="true"></pre>
+
+    <div id="content" class="content" hidden>
+
+      <header class="prompt-line">
+        <span class="prompt">guest@haas.one</span><span class="colon">:</span><span class="path">~</span><span class="dollar">$</span>
+        <span class="cmd">whoami</span>
+      </header>
+
+      <section id="about" aria-label="About">
+        <h1>Sebastian Haas</h1>
+        <p class="lead">aka sebi2k1 &mdash; systems programmer, C/C++ since the dial&#8209;up days, Rust lately</p>
+
+        <pre class="txt">
+Systems programmer, 25+ years of C and C++.
+
+Started out in embedded development and device driver work,
+spent a good stretch building desktop applications, and more
+recently moved into Rust.
+
+Grew up alongside the early internet -- dial-up modems, that
+handshake sound, the whole thing. Probably explains the look
+of this page.
+        </pre>
+      </section>
+
+      <section id="projects" aria-label="Projects">
+        <p class="prompt-line static">
+          <span class="prompt">guest@haas.one</span><span class="colon">:</span><span class="path">~</span><span class="dollar">$</span>
+          <span class="cmd">ls -la ./projects</span>
+        </p>
+
+        <ul class="listing">
+          <li>
+            <a href="https://github.com/sebi2k1/node-can" target="_blank" rel="noopener noreferrer">node-can</a>
+            <span class="meta">C++ &middot; NodeJS SocketCAN extension</span>
+            <p class="desc">Bridges Linux SocketCAN with JavaScript &mdash; used for talking to CAN bus hardware from Node. The most-starred thing I've built.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section id="links" aria-label="Links">
+        <p class="prompt-line static">
+          <span class="prompt">guest@haas.one</span><span class="colon">:</span><span class="path">~</span><span class="dollar">$</span>
+          <span class="cmd">cat contact.txt</span>
+        </p>
+        <pre class="txt">No email listed here. Find the code on GitHub:
+
+&gt; <a href="https://github.com/sebi2k1" target="_blank" rel="noopener noreferrer">github.com/sebi2k1</a></pre>
+      </section>
+
+      <footer>
+        <p class="prompt-line static">
+          <span class="prompt">guest@haas.one</span><span class="colon">:</span><span class="path">~</span><span class="dollar">$</span>
+          <span class="cursor" aria-hidden="true">&#9608;</span>
+        </p>
+      </footer>
+
+    </div>
+  </main>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
