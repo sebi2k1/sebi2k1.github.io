@@ -114,10 +114,42 @@ a:focus-visible {
   padding: 0 1ch;
 }
 
+/* ---------- Power-on and boot ---------- */
+
+.boot {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #000;
+}
+
+.booting .boot {
+  display: block;
+}
+
+.tube {
+  box-sizing: border-box;
+  height: 100%;
+  margin: 0;
+  padding: var(--line) clamp(12px, 3vw, 40px);
+  overflow: hidden;
+  background: var(--bg);
+  font: inherit;
+  white-space: pre-wrap;
+  animation: power-on 0.5s ease-out;
+}
+
+/* A dot stretches into a line, and the line opens into the picture. */
+@keyframes power-on {
+  0% { transform: scale(0, 0.004); background: var(--bright); }
+  40% { transform: scale(1, 0.004); background: var(--bright); }
+  100% { transform: none; background: var(--bg); }
+}
+
 /* ---------- A little CRT: soft glow, faint scanlines, darker edges ---------- */
 
 @media not (prefers-contrast: more) {
-  main {
+  main, .tube {
     text-shadow: 0 0 7px rgba(95, 224, 122, 0.4);
   }
 

@@ -23,6 +23,15 @@
 <meta name="theme-color" content="#07140a">
 <link rel="preload" href="fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
+<script>
+/* Power on and boot once per browser session. Without JavaScript the page just shows. */
+try {
+  if (!sessionStorage.getItem("booted") && !location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    sessionStorage.setItem("booted", "1");
+    document.documentElement.className = "booting";
+  }
+} catch (e) { /* storage blocked: skip the boot */ }
+</script>
 </head>
 <body>
 
@@ -41,8 +50,9 @@
 
   <section>
     <h2>DESCRIPTION</h2>
-    <p>25+ years of C and C++. I started out in embedded development and device drivers, spent a good stretch building desktop applications, and more recently moved into Rust.</p>
-    <p>A lot of what I publish is about the CAN bus, the network that links the electronics in cars and machines. Lately I also build tools for flight simulation.</p>
+    <p>25+ years of C and C++. I started out in embedded development and device drivers, spent a good stretch building desktop applications, and have been writing Rust for two years.</p>
+    <p>I work heavily with agentic coding. As a hobby I build small devices, and design their PCBs and housings with AI.</p>
+    <p>A lot of what I publish is about the CAN bus, the network that links the electronics in cars and machines. I also build tools for flight simulation.</p>
   </section>
 
   <section id="projects">
@@ -71,6 +81,11 @@
   </section>
 
   <section>
+    <h2>TALKS</h2>
+    <p><a href="https://oxidizeconf.com/sessions/keynote_rust_as_the-foundation_for_future_unmanned-systems">Rust as the Foundation for Future Unmanned Systems</a><br>Keynote with Sebastian Rietzscher at Oxidize 2026, Berlin.</p>
+  </section>
+
+  <section>
     <h2>BUGS</h2>
     <p>Question or bug? Open an issue on the project it is about.</p>
   </section>
@@ -83,6 +98,8 @@
 
 <div class="pager" aria-hidden="true"><span class="status" id="status" hidden></span></div>
 
-<script src="js/script.js"></script>
+<div class="boot" aria-hidden="true"><pre class="tube" id="boot"></pre></div>
+
+<script src="js/script.js" onerror="document.documentElement.className=''"></script>
 </body>
 </html>
