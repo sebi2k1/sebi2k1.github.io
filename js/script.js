@@ -1,37 +1,27 @@
 (function () {
   "use strict";
 
-  // The inline script in index.html sets this class on a first visit.
+  // Behave like the pager that shows a manual page: a status line, and j, k, g and G.
   var root = document.documentElement;
-  if (!root.classList.contains("booting")) return;
+  var status = document.getElementById("status");
+  var line = parseFloat(getComputedStyle(document.body).lineHeight);
 
-  var bootEl = document.getElementById("boot");
-  var text = [
-    "BOOTING HAAS.ONE TERMINAL...",
-    "LOADING PROFILE.......... OK",
-    "LOADING PROJECTS......... OK",
-    "WELCOME."
-  ].join("\n");
-  var DURATION = 1000;
-  var start = Date.now();
-  var timer = setInterval(type, 20);
-
-  function finish() {
-    clearInterval(timer);
-    root.classList.remove("booting");
-    window.removeEventListener("keydown", finish);
-    window.removeEventListener("click", finish);
-    try {
-      localStorage.setItem("booted", "1");
-    } catch (e) { /* storage blocked */ }
+  function update() {
+    var atEnd = window.scrollY + window.innerHeight >= root.scrollHeight - 2;
+    status.textContent = "Manual page haas(1) line " +
+      (Math.round(window.scrollY / line) + 1) + (atEnd ? " (END)" : "");
   }
 
-  function type() {
-    var elapsed = Date.now() - start;
-    bootEl.textContent = text.slice(0, Math.ceil(text.length * elapsed / DURATION));
-    if (elapsed > DURATION + 250) finish();
-  }
+  window.addEventListener("keydown", function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === "j") window.scrollBy(0, line);
+    else if (e.key === "k") window.scrollBy(0, -line);
+    else if (e.key === "g") window.scrollTo(0, 0);
+    else if (e.key === "G") window.scrollTo(0, root.scrollHeight);
+  });
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
 
-  window.addEventListener("keydown", finish);
-  window.addEventListener("click", finish);
+  status.hidden = false;
+  update();
 })();
