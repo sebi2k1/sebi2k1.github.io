@@ -4,83 +4,84 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sebastian Haas &mdash; haas.one</title>
-<meta name="description" content="Personal page of Sebastian Haas (sebi2k1), systems programmer. C/C++, embedded, drivers, and lately Rust.">
+<meta name="description" content="Sebastian Haas (sebi2k1), systems programmer. CAN bus tools for Linux and Node.js, a EuroScope editor, and 25+ years of C and C++.">
+<link rel="canonical" href="https://haas.one/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://haas.one/">
+<meta property="og:title" content="Sebastian Haas &mdash; haas.one">
+<meta property="og:description" content="Sebastian Haas (sebi2k1), systems programmer. CAN bus tools for Linux and Node.js, a EuroScope editor, and 25+ years of C and C++.">
+<meta property="og:image" content="https://haas.one/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Manual page for Sebastian Haas in green on black">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#0a0908">
+<meta name="theme-color" content="#07140a">
+<link rel="preload" href="fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-<div class="crt">
-  <div class="scanlines" aria-hidden="true"></div>
-  <div class="vignette" aria-hidden="true"></div>
+<main>
+  <div class="title" aria-hidden="true"><span>HAAS(1)</span><span>Projects</span><span>HAAS(1)</span></div>
 
-  <main class="screen">
-    <pre class="boot" id="boot" aria-hidden="true"></pre>
+  <section>
+    <h2>NAME</h2>
+    <h1><strong>Sebastian Haas</strong> - systems programmer</h1>
+  </section>
 
-    <div id="content" class="content" hidden>
+  <section>
+    <h2>SYNOPSIS</h2>
+    <p><strong>haas</strong> [C] [C++] [Rust] <a href="#projects">project</a></p>
+  </section>
 
-      <header class="prompt-line">
-        <span class="prompt">guest@haas.one</span><span class="colon">:</span><span class="path">~</span><span class="dollar">$</span>
-        <span class="cmd">whoami</span>
-      </header>
+  <section>
+    <h2>DESCRIPTION</h2>
+    <p>25+ years of C and C++. I started out in embedded development and device drivers, spent a good stretch building desktop applications, and more recently moved into Rust.</p>
+    <p>A lot of what I publish is about the CAN bus, the network that links the electronics in cars and machines. Lately I also build tools for flight simulation.</p>
+  </section>
 
-      <section id="about" aria-label="About">
-        <h1>Sebastian Haas</h1>
-        <p class="lead">aka sebi2k1 &mdash; systems programmer, C/C++ since the dial&#8209;up days, Rust lately</p>
+  <section id="projects">
+    <h2>PROJECTS</h2>
 
-        <pre class="txt">
-Systems programmer, 25+ years of C and C++.
+    <article>
+      <h3>node-can</h3>
+      <p>Connects Node.js to Linux SocketCAN. Send and receive raw CAN messages, or load a KCD network description and work with named signals such as speed or engine rpm.</p>
+      <p>C++, TypeScript. About 250 stars, on npm since 2015.</p>
+      <p class="links">
+        <a href="https://github.com/sebi2k1/node-can">source</a>
+        <a href="https://www.npmjs.com/package/socketcan">npm</a>
+        <a href="https://sebi2k1.github.io/node-can/">docs</a>
+      </p>
+    </article>
 
-Started out in embedded development and device driver work,
-spent a good stretch building desktop applications, and more
-recently moved into Rust.
+    <article>
+      <h3>euroscope-editor</h3>
+      <p>Viewer and editor for EuroScope, the air traffic control client for flight simulation. Edit taxiways, maps, screens and training scenarios. Your files stay on your computer.</p>
+      <p>TypeScript. Runs in the browser.</p>
+      <p class="links">
+        <a href="https://sebi2k1.github.io/euroscope-editor/">open it</a>
+        <a href="https://github.com/sebi2k1/euroscope-editor">source</a>
+      </p>
+    </article>
+  </section>
 
-Grew up alongside the early internet -- dial-up modems, that
-handshake sound, the whole thing. Probably explains the look
-of this page.
-        </pre>
-      </section>
+  <section>
+    <h2>BUGS</h2>
+    <p>Question or bug? Open an issue on the project it is about.</p>
+  </section>
 
-      <section id="projects" aria-label="Projects">
-        <p class="prompt-line static">
-          <span class="prompt">guest@haas.one</span><span class="colon">:</span><span class="path">~</span><span class="dollar">$</span>
-          <span class="cmd">ls -la ./projects</span>
-        </p>
+  <section>
+    <h2>SEE ALSO</h2>
+    <p><a href="https://github.com/sebi2k1">github.com/sebi2k1</a></p>
+  </section>
+</main>
 
-        <ul class="listing">
-          <li>
-            <a href="https://github.com/sebi2k1/node-can" target="_blank" rel="noopener noreferrer">node-can</a>
-            <span class="meta">C++ &middot; NodeJS SocketCAN extension</span>
-            <p class="desc">Bridges Linux SocketCAN with JavaScript &mdash; used for talking to CAN bus hardware from Node. The most-starred thing I've built.</p>
-          </li>
-        </ul>
-      </section>
-
-      <section id="links" aria-label="Links">
-        <p class="prompt-line static">
-          <span class="prompt">guest@haas.one</span><span class="colon">:</span><span class="path">~</span><span class="dollar">$</span>
-          <span class="cmd">cat contact.txt</span>
-        </p>
-        <pre class="txt">No email listed here. Find the code on GitHub:
-
-&gt; <a href="https://github.com/sebi2k1" target="_blank" rel="noopener noreferrer">github.com/sebi2k1</a></pre>
-      </section>
-
-      <footer>
-        <p class="prompt-line static">
-          <span class="prompt">guest@haas.one</span><span class="colon">:</span><span class="path">~</span><span class="dollar">$</span>
-          <span class="cursor" aria-hidden="true">&#9608;</span>
-        </p>
-      </footer>
-
-    </div>
-  </main>
-</div>
+<div class="pager" aria-hidden="true"><span class="status" id="status" hidden></span></div>
 
 <script src="js/script.js"></script>
 </body>

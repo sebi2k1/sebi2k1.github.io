@@ -1,71 +1,27 @@
 (function () {
   "use strict";
 
-  var bootEl = document.getElementById("boot");
-  var contentEl = document.getElementById("content");
+  // Behave like the pager that shows a manual page: a status line, and j, k, g and G.
+  var root = document.documentElement;
+  var status = document.getElementById("status");
+  var line = parseFloat(getComputedStyle(document.body).lineHeight);
 
-  var lines = [
-    "BOOTING HAAS.ONE TERMINAL...",
-    "LOADING PROFILE.......... OK",
-    "LOADING PROJECTS......... OK",
-    "ESTABLISHING CONNECTION.. OK",
-    "",
-    "WELCOME."
-  ];
-
-  var prefersReducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
-
-  function showContent() {
-    bootEl.hidden = true;
-    bootEl.textContent = "";
-    contentEl.hidden = false;
+  function update() {
+    var atEnd = window.scrollY + window.innerHeight >= root.scrollHeight - 2;
+    status.textContent = "Manual page haas(1) line " +
+      (Math.round(window.scrollY / line) + 1) + (atEnd ? " (END)" : "");
   }
 
-  if (prefersReducedMotion) {
-    showContent();
-    return;
-  }
+  window.addEventListener("keydown", function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === "j") window.scrollBy(0, line);
+    else if (e.key === "k") window.scrollBy(0, -line);
+    else if (e.key === "g") window.scrollTo(0, 0);
+    else if (e.key === "G") window.scrollTo(0, root.scrollHeight);
+  });
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
 
-  var skipped = false;
-  function skip() {
-    if (skipped) return;
-    skipped = true;
-    showContent();
-  }
-  window.addEventListener("keydown", skip, { once: true });
-  window.addEventListener("click", skip, { once: true });
-
-  var lineIndex = 0;
-  var charIndex = 0;
-  var text = "";
-
-  function typeStep() {
-    if (skipped) return;
-
-    if (lineIndex >= lines.length) {
-      setTimeout(function () {
-        if (!skipped) showContent();
-      }, 350);
-      return;
-    }
-
-    var currentLine = lines[lineIndex];
-
-    if (charIndex <= currentLine.length) {
-      text = lines.slice(0, lineIndex).join("\n");
-      if (lineIndex > 0) text += "\n";
-      text += currentLine.slice(0, charIndex);
-      bootEl.textContent = text;
-      charIndex++;
-      setTimeout(typeStep, currentLine.length === 0 ? 80 : 18);
-    } else {
-      lineIndex++;
-      charIndex = 0;
-      setTimeout(typeStep, 120);
-    }
-  }
-
-  typeStep();
+  status.hidden = false;
+  update();
 })();
