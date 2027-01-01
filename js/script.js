@@ -1,71 +1,37 @@
 (function () {
   "use strict";
 
-  var bootEl = document.getElementById("boot");
-  var contentEl = document.getElementById("content");
+  // The inline script in index.html sets this class on a first visit.
+  var root = document.documentElement;
+  if (!root.classList.contains("booting")) return;
 
-  var lines = [
+  var bootEl = document.getElementById("boot");
+  var text = [
     "BOOTING HAAS.ONE TERMINAL...",
     "LOADING PROFILE.......... OK",
     "LOADING PROJECTS......... OK",
-    "ESTABLISHING CONNECTION.. OK",
-    "",
     "WELCOME."
-  ];
+  ].join("\n");
+  var DURATION = 1000;
+  var start = Date.now();
+  var timer = setInterval(type, 20);
 
-  var prefersReducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
-
-  function showContent() {
-    bootEl.hidden = true;
-    bootEl.textContent = "";
-    contentEl.hidden = false;
+  function finish() {
+    clearInterval(timer);
+    root.classList.remove("booting");
+    window.removeEventListener("keydown", finish);
+    window.removeEventListener("click", finish);
+    try {
+      localStorage.setItem("booted", "1");
+    } catch (e) { /* storage blocked */ }
   }
 
-  if (prefersReducedMotion) {
-    showContent();
-    return;
+  function type() {
+    var elapsed = Date.now() - start;
+    bootEl.textContent = text.slice(0, Math.ceil(text.length * elapsed / DURATION));
+    if (elapsed > DURATION + 250) finish();
   }
 
-  var skipped = false;
-  function skip() {
-    if (skipped) return;
-    skipped = true;
-    showContent();
-  }
-  window.addEventListener("keydown", skip, { once: true });
-  window.addEventListener("click", skip, { once: true });
-
-  var lineIndex = 0;
-  var charIndex = 0;
-  var text = "";
-
-  function typeStep() {
-    if (skipped) return;
-
-    if (lineIndex >= lines.length) {
-      setTimeout(function () {
-        if (!skipped) showContent();
-      }, 350);
-      return;
-    }
-
-    var currentLine = lines[lineIndex];
-
-    if (charIndex <= currentLine.length) {
-      text = lines.slice(0, lineIndex).join("\n");
-      if (lineIndex > 0) text += "\n";
-      text += currentLine.slice(0, charIndex);
-      bootEl.textContent = text;
-      charIndex++;
-      setTimeout(typeStep, currentLine.length === 0 ? 80 : 18);
-    } else {
-      lineIndex++;
-      charIndex = 0;
-      setTimeout(typeStep, 120);
-    }
-  }
-
-  typeStep();
+  window.addEventListener("keydown", finish);
+  window.addEventListener("click", finish);
 })();

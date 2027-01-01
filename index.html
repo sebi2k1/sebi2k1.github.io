@@ -4,7 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sebastian Haas &mdash; haas.one</title>
-<meta name="description" content="Personal page of Sebastian Haas (sebi2k1), systems programmer. C/C++, embedded, drivers, and lately Rust.">
+<meta name="description" content="Sebastian Haas (sebi2k1), systems programmer. CAN bus tools for Linux and Node.js, a EuroScope editor, and 25+ years of C and C++.">
+<link rel="canonical" href="https://haas.one/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://haas.one/">
+<meta property="og:title" content="Sebastian Haas &mdash; haas.one">
+<meta property="og:description" content="Sebastian Haas (sebi2k1), systems programmer. CAN bus tools for Linux and Node.js, a EuroScope editor, and 25+ years of C and C++.">
+<meta property="og:image" content="https://haas.one/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Amber terminal showing the name Sebastian Haas">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -12,6 +22,14 @@
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#0a0908">
 <link rel="stylesheet" href="css/style.css">
+<script>
+/* Play the boot sequence on the first visit only. Without JavaScript the page just shows. */
+try {
+  if (!localStorage.getItem("booted") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.documentElement.className = "booting";
+  }
+} catch (e) { /* storage blocked: skip the boot sequence */ }
+</script>
 </head>
 <body>
 
@@ -22,7 +40,7 @@
   <main class="screen">
     <pre class="boot" id="boot" aria-hidden="true"></pre>
 
-    <div id="content" class="content" hidden>
+    <div id="content" class="content">
 
       <header class="prompt-line">
         <span class="prompt">guest@haas.one</span><span class="colon">:</span><span class="path">~</span><span class="dollar">$</span>
@@ -33,17 +51,11 @@
         <h1>Sebastian Haas</h1>
         <p class="lead">aka sebi2k1 &mdash; systems programmer, C/C++ since the dial&#8209;up days, Rust lately</p>
 
-        <pre class="txt">
-Systems programmer, 25+ years of C and C++.
-
-Started out in embedded development and device driver work,
-spent a good stretch building desktop applications, and more
-recently moved into Rust.
-
-Grew up alongside the early internet -- dial-up modems, that
-handshake sound, the whole thing. Probably explains the look
-of this page.
-        </pre>
+        <div class="bio">
+          <p>I've been writing C and C++ for 25+ years. I started out in embedded development and device drivers, spent a good stretch building desktop applications, and more recently moved into Rust.</p>
+          <p>A lot of what I publish is about the CAN bus, the network that links the electronics in cars and machines. Lately I also build tools for flight simulation.</p>
+          <p>Grew up alongside the early internet: dial&#8209;up modems, that handshake sound, the whole thing. Probably explains the look of this page.</p>
+        </div>
       </section>
 
       <section id="projects" aria-label="Projects">
@@ -54,9 +66,22 @@ of this page.
 
         <ul class="listing">
           <li>
-            <a href="https://github.com/sebi2k1/node-can" target="_blank" rel="noopener noreferrer">node-can</a>
-            <span class="meta">C++ &middot; NodeJS SocketCAN extension</span>
-            <p class="desc">Bridges Linux SocketCAN with JavaScript &mdash; used for talking to CAN bus hardware from Node. The most-starred thing I've built.</p>
+            <h2><a href="https://github.com/sebi2k1/node-can" target="_blank" rel="noopener noreferrer">node-can</a></h2>
+            <span class="meta">C++, TypeScript &middot; about 250 stars &middot; on npm since 2015</span>
+            <p class="desc">Connects Node.js to Linux SocketCAN. Send and receive raw CAN messages, or load a KCD network description and work with named signals such as speed or engine rpm. The most-starred thing I've built, and still maintained.</p>
+            <p class="more"><a href="https://github.com/sebi2k1/node-can" target="_blank" rel="noopener noreferrer">source</a> <a href="https://www.npmjs.com/package/socketcan" target="_blank" rel="noopener noreferrer">npm</a> <a href="https://sebi2k1.github.io/node-can/" target="_blank" rel="noopener noreferrer">docs</a></p>
+          </li>
+          <li>
+            <h2><a href="https://github.com/sebi2k1/euroscope-editor" target="_blank" rel="noopener noreferrer">euroscope-editor</a></h2>
+            <span class="meta">TypeScript &middot; runs in the browser</span>
+            <p class="desc">Viewer and editor for EuroScope, the air traffic control client for flight simulation. Edit taxiways, maps, screens and training scenarios, and compare an airport with OpenStreetMap. Your files stay on your computer.</p>
+            <p class="more"><a href="https://sebi2k1.github.io/euroscope-editor/" target="_blank" rel="noopener noreferrer">open it</a> <a href="https://github.com/sebi2k1/euroscope-editor" target="_blank" rel="noopener noreferrer">source</a></p>
+          </li>
+          <li>
+            <h2><a href="https://github.com/sebi2k1/openCanSuite" target="_blank" rel="noopener noreferrer">openCanSuite</a></h2>
+            <span class="meta">C++, Qt &middot; 2017 and earlier</span>
+            <p class="desc">Desktop tools for looking at a CAN network: an analyzer, a signal plotter, and a QML base for machine displays. No longer active.</p>
+            <p class="more"><a href="https://github.com/sebi2k1/openCanSuite" target="_blank" rel="noopener noreferrer">source</a></p>
           </li>
         </ul>
       </section>
@@ -66,7 +91,8 @@ of this page.
           <span class="prompt">guest@haas.one</span><span class="colon">:</span><span class="path">~</span><span class="dollar">$</span>
           <span class="cmd">cat contact.txt</span>
         </p>
-        <pre class="txt">No email listed here. Find the code on GitHub:
+        <pre class="txt">Question or bug? Open an issue on the project it is about.
+Everything else I publish is on GitHub:
 
 &gt; <a href="https://github.com/sebi2k1" target="_blank" rel="noopener noreferrer">github.com/sebi2k1</a></pre>
       </section>
@@ -82,6 +108,6 @@ of this page.
   </main>
 </div>
 
-<script src="js/script.js"></script>
+<script src="js/script.js" onerror="document.documentElement.className=''"></script>
 </body>
 </html>
