@@ -22,7 +22,8 @@
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#07140a">
 <link rel="preload" href="fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css">
+<!-- Raise v when style.css or script.js changes: browsers keep the old file for 10 minutes. -->
+<link rel="stylesheet" href="css/style.css?v=2">
 <script>
 /* Power on and boot once per browser session. Without JavaScript the page just shows. */
 try {
@@ -111,6 +112,6 @@ try {
 
 <div class="boot" aria-hidden="true"><pre class="tube" id="boot"></pre></div>
 
-<script src="js/script.js" onerror="document.documentElement.className=''"></script>
+<script src="js/script.js?v=2" onerror="document.documentElement.className=''"></script>
 </body>
 </html>
