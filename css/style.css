@@ -167,3 +167,37 @@ a:focus-visible {
       radial-gradient(ellipse at center, transparent 75%, rgba(0, 0, 0, 0.4));
   }
 }
+
+/* ---------- Touch screens ---------- */
+
+/* iOS Safari lets the page show through below fixed elements, around its floating
+   address bar. So here only the text scrolls, and the status line ends the page. */
+@media screen and (pointer: coarse) {
+  html, body {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+  }
+
+  main {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-bottom: var(--line);
+  }
+
+  .pager {
+    position: static;
+  }
+
+  /* No darker edges, which would end in a visible seam above the address bar. */
+  body::after {
+    background: repeating-linear-gradient(rgba(0, 0, 0, 0.22) 0 1px, transparent 1px 3px);
+  }
+}
