@@ -33,13 +33,12 @@
   var root = document.documentElement;
   if (!root.classList.contains("booting")) return;
 
-  // Linux 2.6.25 was the first kernel with SocketCAN.
+  // Linux 2.6.32 was the first kernel with the ems_usb driver.
   var lines = [
-    "Linux version 2.6.25 (guest@haas.one)",
+    "Linux version 2.6.32 (guest@haas.one)",
     "Console: colour VGA+ 80x25",
     "can: controller area network core",
-    "can: raw protocol",
-    "vcan: Virtual CAN interface driver",
+    "usbcore: registered new interface driver ems_usb",
     "EXT3-fs: mounted filesystem with ordered data mode.",
     "INIT: version 2.86 booting",
     "",
