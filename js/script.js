@@ -2,24 +2,30 @@
   "use strict";
 
   // Behave like the pager that shows a manual page: a status line, and j, k, g and G.
-  var root = document.documentElement;
+  var main = document.querySelector("main");
   var status = document.getElementById("status");
   var line = parseFloat(getComputedStyle(document.body).lineHeight);
 
+  // On touch screens the text scrolls, elsewhere the page does (see style.css).
+  function scroller() {
+    return getComputedStyle(main).overflowY === "auto" ? main : document.documentElement;
+  }
+
   function update() {
-    var atEnd = window.scrollY + window.innerHeight >= root.scrollHeight - 2;
+    var s = scroller();
+    var atEnd = s.scrollTop + s.clientHeight >= s.scrollHeight - 2;
     status.textContent = "Manual page haas(1) line " +
-      (Math.round(window.scrollY / line) + 1) + (atEnd ? " (END)" : "");
+      (Math.round(s.scrollTop / line) + 1) + (atEnd ? " (END)" : "");
   }
 
   window.addEventListener("keydown", function (e) {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
-    if (e.key === "j") window.scrollBy(0, line);
-    else if (e.key === "k") window.scrollBy(0, -line);
-    else if (e.key === "g") window.scrollTo(0, 0);
-    else if (e.key === "G") window.scrollTo(0, root.scrollHeight);
+    if (e.key === "j") scroller().scrollBy(0, line);
+    else if (e.key === "k") scroller().scrollBy(0, -line);
+    else if (e.key === "g") scroller().scrollTo(0, 0);
+    else if (e.key === "G") scroller().scrollTo(0, main.scrollHeight);
   });
-  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("scroll", update, { passive: true, capture: true });
   window.addEventListener("resize", update);
 
   status.hidden = false;
