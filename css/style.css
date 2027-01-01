@@ -113,3 +113,25 @@ a:focus-visible {
 .status {
   padding: 0 1ch;
 }
+
+/* ---------- A little CRT: soft glow, faint scanlines, darker edges ---------- */
+
+@media not (prefers-contrast: more) {
+  main {
+    text-shadow: 0 0 7px rgba(95, 224, 122, 0.4);
+  }
+
+  a:hover, a:focus-visible {
+    text-shadow: none;
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+      repeating-linear-gradient(rgba(0, 0, 0, 0.22) 0 1px, transparent 1px 3px),
+      radial-gradient(ellipse at center, transparent 75%, rgba(0, 0, 0, 0.4));
+  }
+}
